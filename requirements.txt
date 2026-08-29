@@ -1,0 +1,11 @@
+streamlit
+numpy
+pandas
+scikit-learn
+joblib
+dill
+safetensors
+torch
+transformers
+tensorflow==2.20.0
+keras==3.15.1
