@@ -15,7 +15,7 @@ OOS_THRESHOLD = 0.4
 MAX_LEN = 32
 NUM_CLASSES = 151
 
-BERT_DIR = "models/bert"
+BERT_DIR = "Alokamit310/intent-classifier-bert"
 RNN_MODEL_PATH = "models/bi_gru_bi_gru-2.h5"
 RNN_TOKENIZER_PATH = "models/keras_tokenizer.pkl"
 LABEL_ENCODER_PATH = "models/label_encoder.pkl"
@@ -32,10 +32,7 @@ def load_models():
     # AutoTokenizer.from_pretrained("bert-base-uncased")
     tokenizer = AutoTokenizer.from_pretrained("bert-base-uncased")
 
-    bert_model = AutoModelForSequenceClassification.from_pretrained(
-        BERT_DIR,
-        local_files_only=True
-    )
+    bert_model = AutoModelForSequenceClassification.from_pretrained(BERT_DIR)
     bert_model.eval()
 
     bigru_model = tf.keras.models.load_model(RNN_MODEL_PATH, compile=False)
@@ -164,6 +161,7 @@ if st.button("Predict Intent", type="primary", use_container_width=True):
                 "use the original `bert-base-uncased` tokenizer from Hugging Face; "
                 "make sure the deployment has internet access during first startup."
             )
+
 
 
 
