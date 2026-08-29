@@ -33,6 +33,7 @@ def load_models():
     tokenizer = AutoTokenizer.from_pretrained("bert-base-uncased")
 
     bert_model = AutoModelForSequenceClassification.from_pretrained(BERT_DIR)
+    bert_model = bert_model.to("cpu")
     bert_model.eval()
 
     bigru_model = tf.keras.models.load_model(RNN_MODEL_PATH, compile=False)
