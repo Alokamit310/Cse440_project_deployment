@@ -6,6 +6,6 @@ joblib
 dill
 safetensors
 torch
-transformers
+transformers==4.57.1
 tensorflow==2.20.0
 keras==3.15.1
